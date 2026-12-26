@@ -1,0 +1,1 @@
+var e=window.fetch.bind(window);window.fetch=(t,n)=>{let r=new URL(typeof t==`string`||t instanceof URL?t:t.url,document.baseURI);return r.hostname.endsWith(`.googleapis.com`)?Promise.reject(TypeError(`외부 전송 차단: `+r.host)):e(t,n)};
