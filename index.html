@@ -14,8 +14,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
-  <script type="module" crossorigin src="./assets/index-CAwlvFnu.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CafniNj9.css">
+  <script type="module" crossorigin src="./assets/index-CPaNU11J.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C1h-oWXk.css">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -114,8 +114,14 @@
       <section id="goodBox" hidden><h2>잘한 점</h2><ul id="good"></ul></section>
       <section id="fixBox" hidden><h2>다음에 고칠 점</h2><ul id="fix"></ul></section>
       <section id="adviceBox" class="general" hidden><h2>인물 사진 일반 조언</h2><p>폰을 주인공의 눈높이로 낮추면 더 가깝게 느껴져요. 아이나 동물이라면 앉거나 무릎을 꿇어 보세요. 바라보는 쪽을 넓게 비우면 여운이 남아요.</p><p class="note">이 사진을 재서 나온 말이 아니라 인물 사진에 두루 통하는 요령입니다. 점수에는 들어가지 않습니다.</p></section>
-      <details id="how" hidden><summary>점수 계산 보기</summary><table><thead><tr><th>항목</th><th>잰 값</th><th>점수</th></tr></thead><tbody id="howRows"></tbody></table><p class="note">널리 쓰는 구도 규칙에 얼마나 가까운지를 잰 점수입니다. 표정, 분위기, 이야기, 찍은 높이는 재지 못합니다.</p></details>
-      <section class="look"><h2>색과 밝기</h2><p class="note" id="lookTip"></p><div class="filters" role="group" aria-label="필터"></div><label class="slide"><span>밝기 보정</span><input type="range" class="ev" min="-1" max="1" step="0.1" value="0"><output class="evOut">0</output></label></section>
+      <details id="how" hidden><summary>점수 계산 보기</summary><table><thead><tr><th>항목</th><th>잰 값</th><th>점수</th></tr></thead><tbody id="howRows"></tbody></table><p class="note">널리 쓰는 구도 규칙에 얼마나 가까운지를 잰 점수입니다. 표정, 이야기, 찍은 높이는 재지 못하고, 분위기와 색감은 취향이라 점수에 넣지 않습니다.</p></details>
+      <section id="moodBox" hidden><h2>분위기 <small>추정</small></h2><p class="mood" id="moodName"></p><p id="moodText"></p></section>
+      <section id="lookBox" class="look" hidden><h2>색감 <small>취향이라 점수에 넣지 않아요</small></h2><ul class="swatches" id="swatches" aria-label="대표 색"></ul><ul id="colorNotes"></ul>
+        <div class="row"><button class="btn small" id="btnTone">추천 색감 적용</button><button class="btn small" id="btnBefore" aria-pressed="false" hidden>고치기 전 보기</button><button class="btn small" id="btnToneOff" hidden>색감 되돌리기</button></div>
+        <label class="slide"><span>색온도</span><input type="range" id="adj-temp" min="-1" max="1" step="0.05" value="0" aria-label="색온도, 왼쪽은 푸르게 오른쪽은 노랗게"><output>0</output></label>
+        <label class="slide"><span>채도</span><input type="range" id="adj-sat" min="-1" max="1" step="0.05" value="0"><output>0</output></label>
+        <label class="slide"><span>대비</span><input type="range" id="adj-con" min="-1" max="1" step="0.05" value="0"><output>0</output></label></section>
+      <section class="look"><h2>밝기와 필터</h2><p class="note" id="lookTip"></p><div class="filters" role="group" aria-label="필터"></div><label class="slide"><span>밝기 보정</span><input type="range" class="ev" min="-1" max="1" step="0.1" value="0"><output class="evOut">0</output></label></section>
       <dl class="meta">
         <div><dt>구도</dt><dd><button id="mComp" class="link" aria-haspopup="dialog">-</button></dd></div>
         <div><dt>카메라</dt><dd id="mCam">-</dd></div>
