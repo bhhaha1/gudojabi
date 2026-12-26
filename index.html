@@ -14,8 +14,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
-  <script type="module" crossorigin src="./assets/index-TDXaulVZ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-9yXVb22M.css">
+  <script type="module" crossorigin src="./assets/index-CAwlvFnu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CafniNj9.css">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -76,8 +76,9 @@
       <div class="count" id="count" hidden></div>
       <div class="zoom" id="zoom" role="group" aria-label="배율"></div>
       <button class="badge" id="badge" aria-haspopup="dialog" hidden></button>
+      <button class="mode" id="btnMode">장면 자동</button>
       <div class="angle" id="angle" hidden></div>
-      <button class="tip" id="tip" hidden></button>
+      <div class="notes"><p class="advice" id="advice" hidden><b>일반 조언</b> 눈높이로 폰을 낮춰 보세요. 아이라면 앉아서.</p><button class="tip" id="tip" hidden></button></div>
       <div class="tray" id="tray" hidden><div class="filters" role="group" aria-label="필터"></div><label class="slide"><span class="evName">밝기 보정</span><input type="range" class="ev" min="-1" max="1" step="0.1" value="0"><output class="evOut">0</output></label></div>
       <div class="blink" id="blink"></div>
     </div>
@@ -103,7 +104,8 @@
       <svg id="photoOverlay" aria-hidden="true"></svg>
     </figure>
     <div class="body">
-      <div class="head"><p class="score" id="score" hidden></p><h1 id="verdict" tabindex="-1" aria-live="polite">구도를 살펴보는 중</h1></div>
+      <div class="head"><p class="score" id="score" hidden></p><div><h1 id="verdict" tabindex="-1" aria-live="polite">구도를 살펴보는 중</h1><p class="note" id="basis" hidden></p></div></div>
+      <div class="kind" id="kind" role="group" aria-label="사진 종류"><button id="kindAuto" data-mode="auto">자동</button><button data-mode="subject">주인공 있음</button><button data-mode="background">배경</button></div>
       <div class="row">
         <button class="btn small" id="btnLines" aria-pressed="true">구도선 보기</button>
         <button class="btn small" id="btnCrop" hidden>추천대로 자르기</button>
@@ -111,7 +113,8 @@
       </div>
       <section id="goodBox" hidden><h2>잘한 점</h2><ul id="good"></ul></section>
       <section id="fixBox" hidden><h2>다음에 고칠 점</h2><ul id="fix"></ul></section>
-      <details id="how" hidden><summary>점수 계산 보기</summary><table><thead><tr><th>항목</th><th>잰 값</th><th>점수</th></tr></thead><tbody id="howRows"></tbody></table><p class="note">널리 쓰는 구도 규칙에 얼마나 가까운지를 잰 점수입니다. 사진의 느낌이나 순간은 재지 못합니다.</p></details>
+      <section id="adviceBox" class="general" hidden><h2>인물 사진 일반 조언</h2><p>폰을 주인공의 눈높이로 낮추면 더 가깝게 느껴져요. 아이나 동물이라면 앉거나 무릎을 꿇어 보세요. 바라보는 쪽을 넓게 비우면 여운이 남아요.</p><p class="note">이 사진을 재서 나온 말이 아니라 인물 사진에 두루 통하는 요령입니다. 점수에는 들어가지 않습니다.</p></section>
+      <details id="how" hidden><summary>점수 계산 보기</summary><table><thead><tr><th>항목</th><th>잰 값</th><th>점수</th></tr></thead><tbody id="howRows"></tbody></table><p class="note">널리 쓰는 구도 규칙에 얼마나 가까운지를 잰 점수입니다. 표정, 분위기, 이야기, 찍은 높이는 재지 못합니다.</p></details>
       <section class="look"><h2>색과 밝기</h2><p class="note" id="lookTip"></p><div class="filters" role="group" aria-label="필터"></div><label class="slide"><span>밝기 보정</span><input type="range" class="ev" min="-1" max="1" step="0.1" value="0"><output class="evOut">0</output></label></section>
       <dl class="meta">
         <div><dt>구도</dt><dd><button id="mComp" class="link" aria-haspopup="dialog">-</button></dd></div>
